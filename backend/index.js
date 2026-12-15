@@ -48,7 +48,7 @@ app.delete('/api/notes/:id', (request, response) => {
 
 app.put('/api/notes/:id', (request, response) => {
   const id = Number(request.params.id)
-  const body = request.id
+  const body = request.body
 
   const note = notes.find(note => note.id === id)
   if (!note) {
