@@ -1,10 +1,10 @@
 const express = require('express')
 const app = express()
-const baseUrl = 'http://localhost:3001/api/notes'
 const cors = require('cors')
 
 app.use(express.json())
 app.use(cors())
+app.use(express.static('dist'))
 
 let notes = [
   {
@@ -24,29 +24,26 @@ let notes = [
   }
 ]
 
-app.getAll('/api/notes', (request, response) => {
-  const request = axios.get(baseUrl)
-  return request.then(response => response.data)
+app.get('/api/notes', (request, response) => {
+  response.json(notes)
 })
 
 app.get('/api/notes/:id', (request, response) => {
-    const id = Number(request.params.id)
-    const note = notes.find(note => {
-        return note.id === id
-    })
-    
-    if (note) {
-        response.json(note)
-    } else {
-        response.status(400).end()
-    }
+  const id = Number(request.params.id)
+  const note = notes.find(note => note.id === id)
+
+  if (note) {
+    response.json(note)
+  } else {
+    response.status(404).end()
+  }
 })
 
 app.delete('/api/notes/:id', (request, response) => {
-    const id = Number(request.params.id)
-    notes = notes.filter(note => note.id !== id)
+  const id = Number(request.params.id)
+  notes = notes.filter(note => note.id !== id)
 
-    response.status(204).end()
+  response.status(204).end()
 })
 
 const generateId = () => {
@@ -77,7 +74,5 @@ app.post('/api/notes', (request, response) => {
 
 const PORT = process.env.PORT || 3001
 app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`)
+  console.log(`Server running on port ${PORT}`)
 })
-
-export default { getAll, create, update }
