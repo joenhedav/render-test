@@ -46,6 +46,21 @@ app.delete('/api/notes/:id', (request, response) => {
   response.status(204).end()
 })
 
+app.put('/api/notes/:id', (request, response) => {
+  const id = Number(request.params.id)
+  const body = request.id
+
+  const note = notes.find(note => note.id === id)
+  if (!note) {
+    return response.status(404).send()
+  }
+
+  const updatedNote = {...note, important: body.important}
+  notes = notes.map(note => note.id === id ? updatedNote : note)
+
+  response.json(updatedNote)
+})
+
 const generateId = () => {
   const maxId = notes.length > 0
     ? Math.max(...notes.map(n => n.id))
